@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check calls · seguimiento de cargas</title>
+<style>
+  :root { --bg:#f5f6f4; --panel:#fff; --ink:#1b1d1c; --mute:#686d6a; --line:#e2e4e0; --acc:#1f4f8f; --acc-soft:#e6eef9; --bad:#b42318; --bad-soft:#fdeceb; --ok:#13703a; --mono:ui-monospace,"SF Mono",Menlo,monospace; }
+  * { box-sizing:border-box; margin:0 }
+  body { font:15px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  header { display:flex; gap:16px; align-items:baseline; padding:14px 24px; background:var(--panel); border-bottom:1px solid var(--line) }
+  header h1 { font-size:16px } header span { color:var(--mute); font-size:13px }
+  main { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; padding:20px 24px }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:0 0 10px }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { font-size:12px; color:var(--mute); background:#fafbf9; font-weight:600 }
+  td small { color:var(--mute); display:block }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600 }
+  .t-ok { background:#e5f4ea; color:var(--ok) } .t-bad { background:var(--bad-soft); color:var(--bad) } .t-none { background:#eef0ed; color:var(--mute) }
+  button { font:inherit; cursor:pointer; border:0; border-radius:8px; padding:6px 12px; background:var(--acc); color:#fff; font-weight:600 }
+  button.sec { background:var(--acc-soft); color:var(--acc) }
+  button:disabled { opacity:.5; cursor:default }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-height:420px; display:flex; flex-direction:column }
+  #turnos { flex:1; overflow-y:auto; max-height:52vh }
+  .msg { padding:8px 12px; border-radius:12px; margin:6px 0; max-width:85% }
+  .agente { background:var(--acc-soft) } .conductor { background:#f0f0ec; margin-left:auto }
+  .msg b { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); display:block }
+  form { display:flex; gap:8px; margin-top:12px }
+  input { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit }
+  .vacio { color:var(--mute); margin:auto; text-align:center; max-width:320px }
+  pre { font:12.5px/1.5 var(--mono); background:#fafbf9; border:1px solid var(--line); border-radius:8px; padding:10px; white-space:pre-wrap; margin-top:10px }
+  .kpis { display:flex; gap:10px; margin:22px 0 10px; flex-wrap:wrap }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:130px }
+  .kpi small { color:var(--mute); font-size:12px } .kpi div { font-size:22px; font-weight:650 }
+  label { font-size:13px; color:var(--mute); display:flex; gap:6px; align-items:center }
+</style>
+</head>
+<body>
+<header><h1>Seguimiento de cargas</h1><span>el agente llama al conductor, registra ubicación, hora e incidencias, y escala según reglas</span></header>
+<main>
+  <section>
+    <h2>Cargas en ruta</h2>
+    <table><thead><tr><th>Carga</th><th>Ruta</th><th>Prevista</th><th>Última llamada</th><th></th></tr></thead><tbody id="cargas"></tbody></table>
+    <div id="eval"></div>
+  </section>
+  <section>
+    <h2>Llamada</h2>
+    <div class="panel">
+      <div id="turnos"><p class="vacio">Pulsa "Llamar" en una carga. Tú haces de conductor: escribe o pulsa el micrófono y habla (Chrome). El agente contesta en voz alta.</p></div>
+      <label><input type="checkbox" id="voz" checked style="flex:0"> leer en voz alta las respuestas del agente</label>
+      <form id="f"><input id="i" placeholder="Habla como el conductor…" autocomplete="off" disabled><button type="button" class="sec" id="mic" disabled>🎙</button><button id="enviar" disabled>Enviar</button></form>
+      <pre id="resultado" hidden></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+let llamada = null, dichos = 0;
+
+async function pintarCargas() {
+  const filas = await (await fetch("/api/cargas")).json();
+  $("#cargas").innerHTML = filas.map((c) => {
+    const estado = !c.momento ? '<span class="tag t-none">sin llamar</span>'
+      : `<span class="tag ${c.escalar ? "t-bad" : "t-ok"}">${c.escalar ? "escalar" : "ok"}</span> ${esc(c.incidencia)}
+         <small>${esc(c.ubicacion)} · llega ${esc(c.eta_nueva)}${c.retraso_min != null ? ` (${c.retraso_min > 0 ? "+" : ""}${c.retraso_min} min)` : ""}</small><small>${esc(c.detalle)}</small>`;
+    return `<tr><td><b>${c.id}</b><small>${esc(c.mercancia)}${c.refrigerada ? " · ❄︎" : ""}</small></td>
+      <td>${esc(c.origen)} → ${esc(c.destino)}<small>${esc(c.conductor)} · ${esc(c.transportista)}</small></td>
+      <td>${c.eta_prevista}</td><td>${estado}</td><td><button onclick="llamar('${c.id}')">Llamar</button></td></tr>`;
+  }).join("");
+}
+
+function hablarEnVoz(texto) {
+  if (!$("#voz").checked || !("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(texto); u.lang = "es-ES"; speechSynthesis.speak(u);
+}
+
+function pintarLlamada(r) {
+  llamada = r.llamada;
+  $("#turnos").innerHTML = r.turnos.map((t) => `<div class="msg ${t.quien}"><b>${t.quien}</b>${esc(t.texto)}</div>`).join("");
+  $("#turnos").scrollTop = 1e9;
+  r.turnos.slice(dichos).filter((t) => t.quien === "agente").forEach((t) => hablarEnVoz(t.texto));
+  dichos = r.turnos.length;
+  const fin = r.terminada;
+  ["#i", "#enviar", "#mic"].forEach((s) => ($(s).disabled = fin));
+  $("#resultado").hidden = !fin;
+  if (fin) { $("#resultado").textContent = "Registrado en la base de datos:\n" + JSON.stringify(r.resultado, null, 2); pintarCargas(); }
+  else $("#i").focus();
+}
+
+async function llamar(id) {
+  dichos = 0; $("#resultado").hidden = true;
+  $("#turnos").innerHTML = '<p class="vacio">Llamando…</p>';
+  const r = await fetch(`/api/llamar/${id}`, { method: "POST" });
+  if (!r.ok) { $("#turnos").innerHTML = `<p class="vacio">Error: ${esc((await r.json()).detail)}</p>`; return; }
+  pintarLlamada(await r.json());
+}
+
+async function decir(texto) {
+  if (!texto.trim() || !llamada) return;
+  $("#i").value = ""; $("#enviar").disabled = true;
+  const r = await fetch(`/api/llamada/${llamada}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto }) });
+  pintarLlamada(await r.json());
+}
+$("#f").onsubmit = (e) => { e.preventDefault(); decir($("#i").value); };
+
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("#mic").onclick = () => {
+  if (!Rec) { alertaMic(); return; }
+  const rec = new Rec(); rec.lang = "es-ES"; rec.interimResults = false;
+  $("#mic").textContent = "…";
+  rec.onresult = (e) => decir(e.results[0][0].transcript);
+  rec.onend = () => ($("#mic").textContent = "🎙");
+  rec.start();
+};
+function alertaMic() { $("#i").placeholder = "Este navegador no reconoce voz: escribe la respuesta"; }
+
+async function pintarEval() {
+  const m = await (await fetch("/api/evaluacion")).json();
+  if (m.pendiente) return;
+  const k = (t, v) => `<div class="kpi"><small>${t}</small><div>${v}</div></div>`;
+  $("#eval").innerHTML = `<div class="kpis">${k("Llamadas correctas", `${m.correctas}/${m.llamadas}`)}${k("Hora de llegada", `${m.eta_correcta}/${m.llamadas}`)}
+    ${k("Incidencia", `${m.incidencia_correcta}/${m.llamadas}`)}${k("Escalado", `${m.escalado_correcto}/${m.llamadas}`)}${k("Turnos por llamada", m.turnos_medios)}</div>
+    <small style="color:var(--mute)">${m.llamadas} llamadas contra conductores simulados por otro modelo, cada uno con una situación oculta · ${esc(m.modelo)} · ${esc(m.fecha)}</small>`;
+}
+pintarCargas(); pintarEval();
+</script>
+</body>
+</html>

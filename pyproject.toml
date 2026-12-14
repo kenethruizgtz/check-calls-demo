@@ -1,0 +1,16 @@
+[project]
+name = "check-call-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fastapi>=0.168.1",
+    "pytest>=9.2.0",
+    "uvicorn>=0.57.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

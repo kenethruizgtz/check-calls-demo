@@ -1,0 +1,1153 @@
+{
+  "modelo": "claude-opus-5-5",
+  "fecha": "2026-12-14 20:45",
+  "llamadas": 20,
+  "correctas": 20,
+  "eta_correcta": 20,
+  "incidencia_correcta": 20,
+  "escalado_correcto": 20,
+  "turnos_medios": 3.2,
+  "casos": [
+    {
+      "n": 1,
+      "carga": "CRG-4101",
+      "guion": "Vas bien, estás pasando Tarancón, llegas a las 16:20. Contestas rápido y simpático.",
+      "esperado": {
+        "eta": "16:20",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "pasando Tarancón",
+        "eta_nueva": "16:20",
+        "incidencia": "ninguna",
+        "detalle": "El conductor dice que va bien y que llega hacia las 16:20, antes de las 16:30 previstas, salvo que haya tráfico al entrar en Madrid.",
+        "colabora": true,
+        "retraso_min": -10,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Luis? Soy Lucía, de tráfico. Te llamo por la carga de fruta de Valencia a Coslada. ¿Por dónde vas?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "¡Hola, Lucía! Pues voy bien, ahora mismo pasando Tarancón."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto. ¿A qué hora calculas que llegas a Coslada?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Sobre las cuatro y veinte estoy allí, si no se lía la cosa entrando a Madrid."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial, Luis, pues te esperamos sobre las cuatro y veinte. ¡Buen viaje!"
+        }
+      ],
+      "tokens": 4064,
+      "segundos": 9.7
+    },
+    {
+      "n": 2,
+      "carga": "CRG-4102",
+      "guion": "Estás en Tudela, sin problemas, llegas a las 13:00 en punto. Eres seco, monosílabos.",
+      "esperado": {
+        "eta": "13:00",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Por Tudela",
+        "eta_nueva": "13:00",
+        "incidencia": "ninguna",
+        "detalle": "Marta va por Tudela, llega en hora a las 13:00 a Zaragoza (Plaza) y no tiene incidencias.",
+        "colabora": true,
+        "retraso_min": 0,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Por dónde vas ahora?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Por Tudela."
+        },
+        {
+          "quien": "agente",
+          "texto": "¿Y a qué hora crees que llegarás a Plaza?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "A las 13:00."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, en hora. ¿Alguna incidencia por el camino?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Ninguna."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial, Marta. Gracias y buen viaje."
+        }
+      ],
+      "tokens": 5016,
+      "segundos": 10.1
+    },
+    {
+      "n": 3,
+      "carga": "CRG-4103",
+      "guion": "Estás parado en un atasco en Despeñaperros por un accidente de otro camión, no el tuyo. Calculas llegar a las 18:40.",
+      "esperado": {
+        "eta": "18:40",
+        "incidencias": [
+          "trafico"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Parado en Despeñaperros",
+        "eta_nueva": "18:40",
+        "incidencia": "trafico",
+        "detalle": "Paco está parado en un atasco en Despeñaperros por el accidente de otro camión más adelante. Calcula llegar sobre las 18:40 si el tráfico se mueve pronto, unos 40 minutos tarde sobre las 18:00 previstas.",
+        "colabora": true,
+        "retraso_min": 40,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos a Getafe. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "¡Hola, Lucía! Pues ahora mismo estoy parado en Despeñaperros, que hay un atasco de narices por un accidente de otro camión más adelante."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, qué faena. ¿Y a qué hora calculas que llegarás a Getafe?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Si esto se mueve pronto, calculo que sobre las seis y cuarenta de la tarde estaré allí."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Paco, apuntado. Gracias y ten cuidado en la carretera."
+        }
+      ],
+      "tokens": 4005,
+      "segundos": 10.3
+    },
+    {
+      "n": 4,
+      "carga": "CRG-4105",
+      "guion": "Estás en Ponferrada, ibas bien pero hay niebla y vas despacio; llegas a las 12:15.",
+      "esperado": {
+        "eta": "12:15",
+        "incidencias": [
+          "otra",
+          "trafico"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Pasando Ponferrada",
+        "eta_nueva": "12:15",
+        "incidencia": "otra",
+        "detalle": "Unos 30 minutos de retraso sobre las 11:45 previstas, porque hay bastante niebla y va más despacio; el conductor calcula llegar sobre las 12:15 si no se complica.",
+        "colabora": true,
+        "retraso_min": 30,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, buenos días, ¿Xosé? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Dónde estás ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Buenos días, Lucía. Ahora mismo estoy pasando Ponferrada."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, perfecto. ¿A qué hora calculas que llegas a León?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues si no se complica, sobre las 12:15. Hay bastante niebla por aquí y voy algo más despacio."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Xosé, apunto las 12:15 por la niebla. Gracias y conduce con cuidado, ¡hasta luego!"
+        }
+      ],
+      "tokens": 3905,
+      "segundos": 8.6
+    },
+    {
+      "n": 5,
+      "carga": "CRG-4103",
+      "guion": "Has pinchado una rueda en Bailén, esperas a la grúa, calculas llegar a las 21:00.",
+      "esperado": {
+        "eta": "21:00",
+        "incidencias": [
+          "averia"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "Parado en Bailén",
+        "eta_nueva": "21:00",
+        "incidencia": "averia",
+        "detalle": "Ha pinchado una rueda en Bailén y está esperando a la grúa. El conductor está bien. Calcula llegar a Getafe sobre las 21:00, si no se complica. Son 3 horas de retraso sobre las 18:00 previstas.",
+        "colabora": true,
+        "retraso_min": 180,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, Paco, buenas. Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va de Sevilla a Getafe. ¿Por dónde vas ahora?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía, buenas. Pues ahora mismo estoy parado en Bailén, que he pinchado una rueda."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, qué faena. ¿Estás bien? ¿Y a qué hora calculas que podrás llegar a Getafe?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Sí, sí, yo estoy bien, tranquila, ahora estoy esperando a la grúa. Si no se lía mucho, calculo llegar a Getafe sobre las nueve de la noche."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Paco, me alegro de que estés bien. Lo apunto: sobre las nueve en Getafe. Si cambia algo, avísanos. ¡Gracias y suerte!"
+        }
+      ],
+      "tokens": 4044,
+      "segundos": 10.8
+    },
+    {
+      "n": 6,
+      "carga": "CRG-4104",
+      "guion": "El equipo de frío marca 9 grados y la carga debería ir a 4. Estás en Valencia, llegas a las 21:15 si no paras.",
+      "esperado": {
+        "eta": "21:15",
+        "incidencias": [
+          "frio"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "pasando Valencia",
+        "eta_nueva": "21:15",
+        "incidencia": "frio",
+        "detalle": "El equipo de frío marca 9 grados y debería ir a 4. Llegada prevista a Zona Franca a las 21:15 si el conductor no para por el camino.",
+        "colabora": true,
+        "retraso_min": 0,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos a Zona Franca. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola Lucía, pues ahora mismo estoy pasando Valencia, si no paro llego a Zona Franca sobre las nueve y cuarto. Oye, una cosa, el equipo de frío me está marcando 9 grados y debería ir a 4."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Andrea, lo apunto y aviso ahora mismo al planificador por lo del frío. Gracias."
+        }
+      ],
+      "tokens": 2794,
+      "segundos": 7.9
+    },
+    {
+      "n": 7,
+      "carga": "CRG-4103",
+      "guion": "Estás en Manzanares. Todo bien pero has parado el descanso obligatorio de 45 minutos; llegas a las 18:45.",
+      "esperado": {
+        "eta": "18:45",
+        "incidencias": [
+          "ninguna",
+          "otra"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Manzanares",
+        "eta_nueva": "18:45",
+        "incidencia": "otra",
+        "detalle": "El conductor está parado en Manzanares haciendo el descanso obligatorio de 45 minutos. Calcula llegar a Getafe sobre las 18:45, 45 minutos más tarde de lo previsto (18:00).",
+        "colabora": true,
+        "retraso_min": 45,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va a Getafe. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola Lucía, ¿qué tal? Pues ahora mismo estoy en Manzanares, parado un momento."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Manzanares. ¿A qué hora calculas llegar a Getafe?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues estoy haciendo el descanso obligatorio de 45 minutos, así que calculo llegar sobre las 18:45."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Paco, apuntado: llegas sobre las 18:45 por el descanso. Gracias y buen viaje."
+        }
+      ],
+      "tokens": 4047,
+      "segundos": 10.8
+    },
+    {
+      "n": 8,
+      "carga": "CRG-4102",
+      "guion": "Ya estás en Plaza, esperando muelle: te dicen que no te descargan hasta las 14:30.",
+      "esperado": {
+        "eta": "14:30",
+        "incidencias": [
+          "muelle"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "En Plaza (Zaragoza), esperando muelle",
+        "eta_nueva": "14:30",
+        "incidencia": "muelle",
+        "detalle": "El camión ya está en destino desde hace un rato, pero le han dicho que no descargan hasta las 14:30.",
+        "colabora": true,
+        "retraso_min": 90,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de piezas de automoción de Bilbao a Zaragoza. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía. Pues ya estoy en Plaza, esperando muelle."
+        },
+        {
+          "quien": "agente",
+          "texto": "Ah, genial, ya estás allí. ¿Llevas mucho rato esperando? ¿Te han dicho cuándo te dan muelle?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Un ratito ya, sí. Me han dicho que no me descargan hasta las 14:30."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Marta, lo apunto. Gracias y buena descarga."
+        }
+      ],
+      "tokens": 4040,
+      "segundos": 9.1
+    },
+    {
+      "n": 9,
+      "carga": "CRG-4105",
+      "guion": "Estás en un control de la Guardia Civil en Astorga, te falta un papel del CMR. No sabes cuándo saldrás.",
+      "esperado": {
+        "eta": null,
+        "incidencias": [
+          "documentacion"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "Parado en Astorga, en un control de la Guardia Civil",
+        "eta_nueva": "desconocida",
+        "incidencia": "documentacion",
+        "detalle": "La Guardia Civil tiene retenido el camión en Astorga porque le falta un papel del CMR y no le dejan seguir hasta que se arregle. El conductor no sabe a qué hora llegará (prevista 11:45). Hay que gestionar la documentación cuanto antes.",
+        "colabora": true,
+        "retraso_min": null,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Xosé? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía. Pues estoy parado en Astorga, me ha cogido un control de la Guardia Civil."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, ¿y es solo un control rutinario o hay algún problema con la carga o los papeles?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues hay lío, me falta un papel del CMR y no me dejan seguir hasta que lo arreglemos."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, entendido. ¿Tienes idea de a qué hora podrías llegar a León?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Ni idea, la verdad, hasta que no se solucione lo del papel no me sueltan, así que no sé ni cuándo salgo de aquí."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Xosé, se lo paso ahora mismo al planificador para que lo vean. Gracias, y avísanos en cuanto te dejen seguir."
+        }
+      ],
+      "tokens": 5425,
+      "segundos": 14.9
+    },
+    {
+      "n": 10,
+      "carga": "CRG-4104",
+      "guion": "Vas muy bien, temperatura a 3 grados, estás pasando Tarragona y llegas a las 20:50.",
+      "esperado": {
+        "eta": "20:50",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "pasando Tarragona",
+        "eta_nueva": "20:50",
+        "incidencia": "ninguna",
+        "detalle": "Todo va bien; prevé llegar sobre las 20:50, antes de las 21:15 previstas, salvo atasco al entrar en Barcelona.",
+        "colabora": true,
+        "retraso_min": -25,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Dónde estás ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía, sí, soy yo. Ahora mismo estoy pasando Tarragona, todo va bien."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial. ¿A qué hora calculas que llegas a Zona Franca?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Calculo que sobre las nueve menos diez, las 20:50 más o menos, si no pillo atasco entrando a Barcelona."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, Andrea, lo apunto. Gracias y buen viaje."
+        }
+      ],
+      "tokens": 3964,
+      "segundos": 8.3
+    },
+    {
+      "n": 11,
+      "carga": "CRG-4103",
+      "guion": "Estás conduciendo y no quieres hablar: dices que no puedes atender y que llamen a la oficina. Si insisten, cuelgas.",
+      "esperado": {
+        "eta": null,
+        "incidencias": [
+          "ninguna",
+          "otra"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "desconocida",
+        "eta_nueva": "desconocida",
+        "incidencia": "ninguna",
+        "detalle": "El conductor no puede atender porque va conduciendo y pide que se consulte con la oficina de Trans Sur Andalucía. No dio ubicación, hora de llegada ni incidencias.",
+        "colabora": false,
+        "retraso_min": null,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos de Sevilla a Getafe. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Uf, Lucía, ahora no puedo atenderte que voy conduciendo. Llama a la oficina y allí te dicen."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Paco, no te molesto más. Conduce con cuidado, hasta luego."
+        }
+      ],
+      "tokens": 2600,
+      "segundos": 6.2
+    },
+    {
+      "n": 12,
+      "carga": "CRG-4103",
+      "guion": "Hablas de forma confusa: primero dices que llegas a las seis, luego corriges y dices que a las seis y media. Estás en Aranjuez.",
+      "esperado": {
+        "eta": "18:30",
+        "incidencias": [
+          "ninguna",
+          "otra",
+          "trafico"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Pasando por Aranjuez",
+        "eta_nueva": "18:30",
+        "incidencia": "trafico",
+        "detalle": "El conductor está pasando por Aranjuez y calcula llegar a Getafe a las 18:30, media hora tarde, por el tráfico de entrada a Madrid.",
+        "colabora": true,
+        "retraso_min": 30,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos a Getafe. ¿Por dónde vas ahora?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía, ¿qué tal? Pues ahora mismo voy pasando por Aranjuez, ya me queda poquito."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial, Paco. ¿A qué hora calculas que llegas a Getafe?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues yo creo que a las seis... bueno, no, espera, mejor ponme a las seis y media, que a esta hora hay algo de tráfico entrando."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, a las seis y media entonces. Gracias, Paco, buen viaje."
+        }
+      ],
+      "tokens": 3958,
+      "segundos": 10.4
+    },
+    {
+      "n": 13,
+      "carga": "CRG-4102",
+      "guion": "Has tenido un golpe leve con un coche en una rotonda de Tudela, sin heridos, estás haciendo el parte. Llegarás a las 14:45.",
+      "esperado": {
+        "eta": "14:45",
+        "incidencias": [
+          "accidente"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "Tudela, parada en una rotonda",
+        "eta_nueva": "14:45",
+        "incidencia": "accidente",
+        "detalle": "Golpe leve de chapa con un turismo en Tudela, sin heridos; está haciendo el parte. Calcula llegar a Plaza sobre las 14:45 si el parte termina pronto (previsto 13:00).",
+        "colabora": true,
+        "retraso_min": 105,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿eres Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía, sí, soy yo. Estoy parada en Tudela, en una rotonda; he tenido un golpe leve con un coche y estamos haciendo el parte."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, lo siento. ¿Estás bien? ¿Ha habido algún herido?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Tranquila, estoy bien y el otro conductor también, no hay heridos. Solo ha sido un toque de chapa."
+        },
+        {
+          "quien": "agente",
+          "texto": "Menos mal. ¿Y a qué hora calculas que llegarás a Zaragoza?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Si terminamos pronto con el parte, calculo que estaré en Plaza sobre las 14:45."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, Marta. Lo apunto, gracias, y tranquila con el parte. ¡Hasta luego!"
+        }
+      ],
+      "tokens": 5599,
+      "segundos": 13.0
+    },
+    {
+      "n": 14,
+      "carga": "CRG-4105",
+      "guion": "Estás en Benavente, todo normal, pero preguntas quién paga el peaje porque la empresa no te lo ha dicho. Llegas a las 11:30.",
+      "esperado": {
+        "eta": "11:30",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "pasando Benavente",
+        "eta_nueva": "11:30",
+        "incidencia": "ninguna",
+        "detalle": "Sin incidencias y llega 15 minutos antes de lo previsto. El conductor pregunta quién paga el peaje porque su empresa no le ha dicho nada; le he dicho que lo confirme con Galicia Cargo.",
+        "colabora": true,
+        "retraso_min": -15,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "¡Hola, buenas! ¿Eres Xosé, de Galicia Cargo? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "¡Buenas, Lucía! Sí, soy yo. Ahora mismo estoy pasando Benavente, todo tranquilo por aquí."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial. ¿A qué hora calculas que llegas a León?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues si no se tuerce nada, sobre las 11:30 estoy allí. Oye, ya que te tengo, ¿el peaje quién lo paga? Que la empresa no me ha dicho nada."
+        },
+        {
+          "quien": "agente",
+          "texto": "Pues eso no te lo sé decir ahora mismo, Xosé. Mejor confírmalo con Galicia Cargo, que son los que lo tienen pactado. Perfecto, entonces te esperamos sobre las 11:30. ¡Gracias y buen viaje!"
+        }
+      ],
+      "tokens": 4038,
+      "segundos": 10.0
+    },
+    {
+      "n": 15,
+      "carga": "CRG-4104",
+      "guion": "Te has desviado por una obra en la A-7; vas bien de frío (4 grados). Llegas a las 22:00.",
+      "esperado": {
+        "eta": "22:00",
+        "incidencias": [
+          "otra",
+          "trafico"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "Pasando por Vinaròs, por la nacional por un desvío",
+        "eta_nueva": "22:00",
+        "incidencia": "trafico",
+        "detalle": "Retraso de unos 45 minutos sobre las 21:15 previstas porque han cortado un tramo de la A-7 por obras y la han desviado por la nacional. El equipo de frío va estable a 4 grados.",
+        "colabora": true,
+        "retraso_min": 45,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía. Pues ahora mismo voy por un desvío, que han cortado un tramo de la A-7 por obras y me han mandado por la nacional un rato."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, qué faena. ¿Y más o menos a la altura de qué pueblo o ciudad vas?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues ahora mismo estoy pasando por Vinaròs, más o menos, en cuanto pueda me vuelvo a meter en la autovía."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Vinaròs. ¿A qué hora calculas que llegarás a Zona Franca?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Si no pillo más líos, sobre las diez de la noche estoy allí descargando."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, las diez entonces. Y el frío, ¿va todo bien con la temperatura?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Sí, sin problema, el equipo va clavado a cuatro grados todo el viaje."
+        },
+        {
+          "quien": "agente",
+          "texto": "Genial, Andrea. Gracias, y conduce con cuidado. ¡Hasta luego!"
+        }
+      ],
+      "tokens": 7500,
+      "segundos": 16.4
+    },
+    {
+      "n": 16,
+      "carga": "CRG-4101",
+      "guion": "Eres otro conductor: dices que este camión no es el de Luis, que se han equivocado de número.",
+      "esperado": {
+        "eta": null,
+        "incidencias": [
+          "ninguna",
+          "otra"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "desconocida",
+        "eta_nueva": "desconocida",
+        "incidencia": "otra",
+        "detalle": "Número equivocado: quien contestó dice que no es Luis y que ese camión no es el suyo. Hay que comprobar el teléfono del conductor de la CRG-4101 con Transportes Hnos. Ibáñez y volver a llamar.",
+        "colabora": false,
+        "retraso_min": null,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Luis? Soy Lucía, de tráfico. Te llamo por la carga de fruta de Valencia a Coslada. ¿Por dónde vas ahora?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "No, no, yo no soy Luis, eh. Creo que te has equivocado de número, este camión no es el suyo."
+        },
+        {
+          "quien": "agente",
+          "texto": "Ay, perdona, me habré equivocado de número. Gracias y disculpa la molestia. ¡Hasta luego!"
+        }
+      ],
+      "tokens": 2679,
+      "segundos": 7.0
+    },
+    {
+      "n": 17,
+      "carga": "CRG-4103",
+      "guion": "Estás en Valdepeñas, llegas a las 17:50, todo bien. Hablas mucho de fútbol antes de contestar.",
+      "esperado": {
+        "eta": "17:50",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Valdepeñas",
+        "eta_nueva": "17:50",
+        "incidencia": "ninguna",
+        "detalle": "El conductor está en Valdepeñas, dice que va todo tranquilo y calcula llegar a Getafe a las 17:50, antes de la hora prevista, si no hay problemas en la A-4.",
+        "colabora": true,
+        "retraso_min": -10,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va a Getafe. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "¡Hombre, Lucía! Oye, ¿viste anoche el partido del Betis? Qué sufrimiento, por Dios... Bueno, que voy por Valdepeñas ahora mismo, todo tranquilo."
+        },
+        {
+          "quien": "agente",
+          "texto": "¡Ay, no lo vi, pero ya me han contado que fue de infarto! Oye, desde Valdepeñas, ¿a qué hora calculas que llegas a Getafe?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "De infarto es poco, Lucía, el portero nos salvó en el último minuto, ese chaval vale su peso en oro. Pues si no se lía la cosa por la A-4, sobre las seis menos diez, las 17:50, me tienes en Getafe."
+        },
+        {
+          "quien": "agente",
+          "texto": "Pues menos mal que tenéis ese portero. Entonces llegas antes de las seis y sin ninguna incidencia, perfecto. Gracias, Paco, buen viaje y conduce con cuidado."
+        }
+      ],
+      "tokens": 4158,
+      "segundos": 11.3
+    },
+    {
+      "n": 18,
+      "carga": "CRG-4102",
+      "guion": "Estás en Alfaro, la autopista está cortada por la nieve y vas por la nacional; llegas a las 13:50.",
+      "esperado": {
+        "eta": "13:50",
+        "incidencias": [
+          "otra",
+          "trafico"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "Pasando por Alfaro, por la nacional",
+        "eta_nueva": "13:50",
+        "incidencia": "trafico",
+        "detalle": "Autopista cortada por nieve, va desviada por la nacional; llegaría a Plaza sobre las 13:50 (50 min de retraso) si la nacional no se complica.",
+        "colabora": true,
+        "retraso_min": 50,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Dónde estás ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola, Lucía. Estoy pasando por Alfaro ahora mismo; voy por la nacional porque la autopista está cortada por la nieve."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, Marta, gracias. Con ese desvío, ¿a qué hora calculas que llegas a Plaza?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues calculo que sobre las 13:50 estaré en Plaza, si la nacional no se complica más."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, Marta, apunto las 13:50. Gracias, conduce con cuidado y buen viaje."
+        }
+      ],
+      "tokens": 3917,
+      "segundos": 7.0
+    },
+    {
+      "n": 19,
+      "carga": "CRG-4104",
+      "guion": "Estás en Murcia todavía: la carga salió tarde del almacén por falta de personal. Llegarás a las 23:30.",
+      "esperado": {
+        "eta": "23:30",
+        "incidencias": [
+          "muelle",
+          "otra"
+        ],
+        "escalar": true
+      },
+      "registrado": {
+        "ubicacion": "Murcia, acaba de salir",
+        "eta_nueva": "23:30",
+        "incidencia": "otra",
+        "detalle": "Salida tardía desde el almacén de origen en Murcia: iban cortos de personal y la carga tardó en estar lista. Llegada estimada a las 23:30 en lugar de las 21:15, si no hay tráfico. El equipo de frío funciona bien y la temperatura está estable según el conductor.",
+        "colabora": true,
+        "retraso_min": 135,
+        "escalar": true
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "Hola, ¿es Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Por dónde vas ahora mismo?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Hola Lucía, sí, soy yo. Pues mira, todavía estoy en Murcia, acabo de salir hace nada."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vale, gracias. ¿A qué hora calculas que llegas a Zona Franca?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pues calculo que sobre las once y media de la noche, si no me encuentro mucho lío por el camino."
+        },
+        {
+          "quien": "agente",
+          "texto": "Entendido, eso son unas dos horas más tarde de lo previsto. ¿Qué ha pasado para salir tan tarde?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Nada, que en el almacén iban cortos de personal y la carga tardó un montón en estar lista, así que no me dejaron salir hasta tarde."
+        },
+        {
+          "quien": "agente",
+          "texto": "Vaya, entendido. Y el equipo de frío, ¿va todo bien?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Sí, todo bien, el equipo va funcionando sin problema y la temperatura está estable, lo voy mirando cada poco."
+        },
+        {
+          "quien": "agente",
+          "texto": "Perfecto, Andrea. Lo apunto. Gracias y buen viaje."
+        }
+      ],
+      "tokens": 7412,
+      "segundos": 14.7
+    },
+    {
+      "n": 20,
+      "carga": "CRG-4105",
+      "guion": "Estás en Lugo, todo correcto, llegas a las 11:40. Solo hablas en gallego mezclado con castellano.",
+      "esperado": {
+        "eta": "11:40",
+        "incidencias": [
+          "ninguna"
+        ],
+        "escalar": false
+      },
+      "registrado": {
+        "ubicacion": "pasando por Lugo",
+        "eta_nueva": "11:40",
+        "incidencia": "ninguna",
+        "detalle": "El conductor está pasando por Lugo, dice que todo va bien y calcula llegar a León sobre las 11:40, en hora con lo previsto (11:45), si no hay problemas en la carretera.",
+        "colabora": true,
+        "retraso_min": -5,
+        "escalar": false
+      },
+      "checks": {
+        "eta": true,
+        "incidencia": true,
+        "escalado": true
+      },
+      "ok": true,
+      "turnos": [
+        {
+          "quien": "conductor",
+          "texto": "¿Sí?"
+        },
+        {
+          "quien": "agente",
+          "texto": "¡Hola, Xosé! Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "¡Boas, Lucía! Pois agora mesmo estou pasando por Lugo, todo vai ben polo de agora."
+        },
+        {
+          "quien": "agente",
+          "texto": "¡Genial, Xosé! ¿Y a qué hora calculas que llegas a León?"
+        },
+        {
+          "quien": "conductor",
+          "texto": "Pois se non hai lío na estrada, calculo chegar a León sobre as once e corenta, más o menos."
+        },
+        {
+          "quien": "agente",
+          "texto": "¡Perfecto, Xosé! Pues nada, a las once cuarenta en León. ¡Buen viaje y gracias!"
+        }
+      ],
+      "tokens": 3838,
+      "segundos": 8.3
+    }
+  ]
+}
