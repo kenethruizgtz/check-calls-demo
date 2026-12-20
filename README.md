@@ -1,32 +1,49 @@
-# Check calls: agente de seguimiento de cargas
+# Check-call voice agent for freight tracking
 
-Un agente que llama al conductor de cada carga en ruta y averigua tres cosas: dónde está, a qué hora llega y si hay alguna incidencia. Lo registra en una base de datos y el dashboard muestra la última llamada de cada carga.
+[![tests](https://github.com/kenethruizgtz/check-calls-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/kenethruizgtz/check-calls-demo/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.12-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-- **Voz.** Funciona en el navegador con la Web Speech API: el agente habla en voz alta y tú contestas por micrófono. No está conectado a telefonía real; para eso faltaría un proveedor SIP, y la lógica del agente no cambiaría.
-- **El modelo solo conversa.** La decisión de escalar a un planificador la toma el código (`decidir_escalado`), con reglas que se pueden auditar:
-  - el conductor no colabora o no da hora de llegada;
-  - hay avería, accidente o problema de frío;
-  - la carga es refrigerada y hay cualquier incidencia;
-  - el retraso supera los 60 minutos.
-- **Tope de turnos.** Si la llamada no se cierra en 8 turnos, se registra como fallida y se escala.
+> [Versión en español](README.es.md)
 
-## Cómo se prueba
+An agent that calls the driver of each load in transit and finds out three things: where they are, when they'll arrive and whether there's any incident. It records the answer in a database and the dashboard shows the latest call per load.
 
-```bash
-ant auth login                       # o define ANTHROPIC_API_KEY
-uv run pytest -q                     # 7 pruebas sin red
-uv run python -m evals.simulacion    # 20 llamadas contra conductores simulados
-uv run uvicorn app:app --port 8766
+- **Voice.** Runs in the browser with the Web Speech API: the agent speaks out loud and you answer through the mic. It isn't wired to real telephony; that needs a SIP provider, and the agent logic wouldn't change.
+- **The model only talks.** The decision to escalate to a planner is made by code (`decidir_escalado`), with auditable rules:
+  - the driver won't cooperate or gives no ETA;
+  - breakdown, accident or reefer problem;
+  - refrigerated load with any incident;
+  - delay over 60 minutes.
+- **Turn limit.** If the call doesn't close in 8 turns, it's logged as failed and escalated.
+
+```mermaid
+flowchart LR
+    L[Load in transit] --> C[Voice call<br/>Claude + Web Speech API]
+    C --> X[Structured record<br/>location, ETA, incident]
+    X --> R{decidir_escalado<br/>rules in code}
+    R -->|ok| D[Dashboard]
+    R -->|breakdown, reefer issue,<br/>delay > 60 min, no ETA| P[Escalate to planner]
 ```
 
-En la evaluación, otro modelo hace de conductor siguiendo un guion con una situación oculta: pinchazo, frío fuera de rango, número equivocado, conductor que no quiere hablar, gallego mezclado con castellano, etc. El agente solo oye lo que el conductor dice. Después se compara lo que registró con la verdad del guion.
+## Evaluation
 
-| Resultado (14/12/2026, claude-opus-5-5, esfuerzo low) | |
+Another model plays the driver, following a script with a hidden situation: flat tyre, temperature out of range, wrong number, a driver who won't talk, Galician mixed with Spanish, etc. The agent only hears what the driver says. Then what it recorded is compared with the script's ground truth.
+
+| Result (14 Dec 2026, claude-opus-5-5, effort low) | |
 |---|---|
-| Llamadas correctas en todo | 20/20 |
-| Hora de llegada (±15 min) | 20/20 |
-| Tipo de incidencia | 20/20 |
-| Escalado correcto | 20/20 |
-| Turnos del agente por llamada | 3,2 |
+| Calls fully correct | 20 / 20 |
+| ETA (±15 min) | 20 / 20 |
+| Incident type | 20 / 20 |
+| Correct escalation | 20 / 20 |
+| Agent turns per call | 3.2 |
 
-La primera pasada dio 19/20. El fallo estaba en mi caso de prueba: la regla escala cualquier incidencia en carga refrigerada y el agente lo hizo bien. Corregí el caso, no el agente.
+The first run scored 19/20. The bug was in my test case: the rule escalates any incident on a refrigerated load and the agent did that correctly. I fixed the case, not the agent.
+
+## Run it
+
+```bash
+ant auth login                       # or export ANTHROPIC_API_KEY
+uv run pytest -q                     # 7 offline tests
+uv run python -m evals.simulacion    # 20 calls against simulated drivers
+uv run uvicorn app:app --port 8766
+```
